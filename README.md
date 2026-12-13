@@ -33,7 +33,7 @@ The dataset is small and clean, so the model may struggle with larger, messier d
 Put `Stars.csv` in the same folder as the script, then:
 
     pip install pandas numpy seaborn matplotlib scikit-learn
-    python main.py
+    python SimulationSandBox.py
 
 ## Next steps
 - Compare other classification models.

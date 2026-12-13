@@ -11,7 +11,7 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 df = pd.read_csv('Stars.csv')
 
 
-def Changestarname(df):
+def Change_starname(df):
     df.replace({
         'Type': {
             0: 'Red Dwarf',
@@ -25,7 +25,7 @@ def Changestarname(df):
     return df
 
 
-def HowManyStars(df):
+def How_Many_Stars(df):
    count = (df['Type'] == 'Red Dwarf').sum()
    star_count = df['Type'].value_counts()
    print("The number of Red Dwarfs are : ", count )
@@ -34,14 +34,14 @@ def HowManyStars(df):
    return df
 
 
-def LookingIntoRedGiants(df):
+def Looking_Into_Red_Giants(df):
     condition = (df['Type'] == 'Super Giants') & (df['Temperature'] <= 3300 )
     hot_giants = df[condition]
     print(hot_giants.head())
     return df
 
 
-def tempVsSize(df):
+def Temp_Vs_Size(df):
     plt.figure(figsize=(11, 7))
     sns.scatterplot(
         data=df,
@@ -66,11 +66,11 @@ def tempVsSize(df):
 
     plt.tight_layout()
     plt.show()
-    return df
+    
 
 
 
-def AreaPlot(df):
+def Area_Plot(df):
 
     plt.figure(figsize=(10, 6))
     plot_df = df.copy()
@@ -93,9 +93,9 @@ def AreaPlot(df):
     plt.grid(True, which="both", linestyle="--", alpha=0.4)
     plt.tight_layout()
     plt.show()
-    return df
+   
 
-def train_star_model(df):
+def Train_star_model(df):
     x = df[["Temperature","R"]]
     y = df["Type"]
 
@@ -115,7 +115,7 @@ def train_star_model(df):
     return model , x_test , y_test
 
 
-def predict_star(model, temp, radius):
+def Predict_star(model, temp, radius):
     
     Prediction =pd.DataFrame(
         { "Temperature": [temp], "R": [radius],}
@@ -142,12 +142,12 @@ def Confusion_Matrix(model ,x_test ,y_test):
 
 
 
-df = Changestarname(df)
-df = HowManyStars(df)
-df = LookingIntoRedGiants(df)
-df = tempVsSize(df)
-df = AreaPlot(df)
-model , x_test , y_test = train_star_model(df)
-predict_star(model, 5778, 1.0)
+df = Change_starname(df)
+df = How_Many_Stars(df)
+df = Looking_Into_Red_Giants(df)
+Temp_Vs_Size(df)
+Area_Plot(df)
+model , x_test , y_test = Train_star_model(df)
+Predict_star(model, 5778, 1.0)
 Confusion_Matrix(model, x_test, y_test)
 print(df.head())
